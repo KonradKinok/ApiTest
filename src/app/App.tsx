@@ -2,6 +2,7 @@ import { lazy } from "react";
 import { Route, Routes } from "react-router";
 import { LayoutPage } from "../pages/LayoutPage/LayoutPage";
 import { LayoutApiPage } from "../pages/LayoutApiPage/LayoutApiPage";
+import { LayoutKrsApi } from "../pages/LayoutKrsApi/LayoutKrsApi";
 //HomePage
 const HomePage = lazy(() => import("../pages/HomePage/HomePage"));
 const ApiLegalRegulationPolishPage = lazy(
@@ -10,6 +11,11 @@ const ApiLegalRegulationPolishPage = lazy(
 );
 const DisplayLegalActs = lazy(
   () => import("../pages/DisplayLegalActs/DisplayLegalActs"),
+);
+//KRS
+const KrsApiPage = lazy(() => import("../pages/KrsApiPage/KrsApiPage"));
+const KrsApiChildPage = lazy(
+  () => import("../pages/KrsApiChildPage/KrsApiChildPage"),
 );
 //OtherPages
 // const NotFoundPage = lazy(() => import("../pages/NotFoundPage/NotFoundPage"));
@@ -28,6 +34,10 @@ export default function App() {
             path="display-legal-regulation-polish-page"
             element={<DisplayLegalActs />}
           />
+        </Route>
+        <Route element={<LayoutKrsApi />}>
+          <Route path="krs-api-page" element={<KrsApiPage />} />
+          <Route path="krs-api-child-page" element={<KrsApiChildPage />} />
         </Route>
 
         {/* <Route path="*" element={<NotFoundPage />} /> */}

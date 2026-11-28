@@ -16,7 +16,13 @@ export function Navigation() {
         to="api-legal-regulation-polish-page"
         className={({ isActive }) => (isActive ? scss.active : "")}
       >
-        Api
+        Api Law
+      </NavLink>
+      <NavLink
+        to="krs-api-page"
+        className={({ isActive }) => (isActive ? scss.active : "")}
+      >
+        Api Krs
       </NavLink>
     </nav>
   );
